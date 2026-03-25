@@ -9,12 +9,16 @@
       Title="PartnersListPage">
 
     <Grid>
-        <ListView x:Name="PartnerLW">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="4*"></RowDefinition>
+            <RowDefinition Height="1*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <ListView x:Name="PartnersLW" FontSize="20">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black"
-                        BorderThickness="1">
-                        <Grid>
+                        BorderThickness="1" Margin="10">
+                        <Grid Margin="10" Width="700">
                             <Grid.RowDefinitions>
                                 <RowDefinition/>
                                 <RowDefinition/>
@@ -28,13 +32,11 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding TypeOfBusiness.NameBusiness}"/>
                                 <TextBlock Text=" | "/>
-                                <TextBlock Text="{Binding NamePartners}"/>
+                                <TextBlock Text="{Binding NamePartner}"/>
 
                             </StackPanel>
 
-                            <StackPanel Grid.Row="1" Orientation="Horizontal">
-                                <TextBlock Text="{Binding NamePartners}"/>
-                            </StackPanel>
+                          
                             <StackPanel Grid.Row="1" Orientation="Horizontal">
                                 <TextBlock Text="{Binding SurnameDirector}"/>
                                 <TextBlock Text="{Binding NameDirector}"/>
@@ -42,10 +44,15 @@
                             </StackPanel>
                             <TextBlock Grid.Row="2" Text="{Binding Phone}"/>
                             <TextBlock Grid.Row="3" Text="{Binding Raiting}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Text="{Binding SizeDiscount}"/>
                         </Grid>
                     </Border>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        <StackPanel Orientation="Horizontal" Grid.Row="1">
+            <Button Click="AddBtn_Click" x:Name="AddBtn">Добавить</Button>
+            <Button Click="EditBtn_Click" x:Name="EditBtn">Изменить</Button>
+        </StackPanel>
     </Grid>
 </Page>

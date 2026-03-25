@@ -39,13 +39,13 @@ namespace YchPr.Pages
                 var userObj = Connection.connect.Logins.FirstOrDefault(x => x.Login == Login.Text.Trim() && x.Password == password.Password.Trim());
                 if (userObj != null)
                 {
-                    MessageBox.Show("Неверный логин или пароль!", "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
+                     CurrentUser.User = userObj;
+                    NavigationService.Navigate(new PartnersListPage());
                 }
                 else
                 {
-                    CurrentUser.User = userObj;
-                    NavigationService.Navigate(new PartnersListPage());
+                   MessageBox.Show("Неверный логин или пароль!", "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
                 }
 
             }

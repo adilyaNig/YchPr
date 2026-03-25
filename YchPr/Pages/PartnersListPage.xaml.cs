@@ -24,8 +24,27 @@ namespace YchPr.Pages
         public PartnersListPage()
         {
             InitializeComponent();
-            PartnerLW.ItemsSource =
+            PartnersLW.ItemsSource =
                 Connection.connect.Partners.ToList();
+        }
+
+        private void AddBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new PartnersAddEditPage(new Partners()));
+
+        }
+
+        private void EditBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var selPartner = PartnersLW.SelectedItem as Partners;
+            if (selPartner != null)
+            {
+                NavigationService.Navigate(new PartnersAddEditPage(selPartner));
+            }
+            else
+            {
+                MessageBox.Show("Не выбран партнер для редактирования");
+            }
         }
     }
 }
